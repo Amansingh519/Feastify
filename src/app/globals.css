@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  --page-bg: #0b0e14;
+  --surface-card: #141923;
+  --surface-secondary: #1c2333;
+  --surface-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #f9fafb;
+  --text-muted: #9ca3af;
+  --brand-orange: #ff6b00;
+  --brand-amber: #f59e0b;
+  --brand-crimson: #e63946;
+}
+
+html[data-theme="cream"] {
+  color-scheme: light;
+  --page-bg: #fffbf5;
+  --surface-card: #ffffff;
+  --surface-secondary: #fff7ed;
+  --surface-border: #fed7aa;
+  --text-primary: #1f2937;
+  --text-muted: #6b7280;
+  --brand-orange: #ff6b00;
+  --brand-amber: #f59e0b;
+  --brand-crimson: #e63946;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -12,8 +38,320 @@ body {
   margin: 0;
 }
 
+body {
+  background-color: var(--page-bg);
+  background-image: radial-gradient(ellipse 90% 38% at 50% 0%, rgba(255, 107, 0, 0.12), transparent);
+  background-attachment: fixed;
+  color: var(--text-primary);
+}
+
 button,
 input,
 select {
   font: inherit;
+}
+
+html[data-theme="dark"] .min-h-screen.bg-gray-50 {
+  background-color: var(--page-bg);
+  background-image: radial-gradient(ellipse 90% 38% at 50% 0%, rgba(255, 107, 0, 0.12), transparent);
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] [class~="bg-white/95"],
+html[data-theme="dark"] [class~="bg-white/90"],
+html[data-theme="dark"] [class~="bg-white/80"] {
+  background-color: var(--surface-card);
+}
+
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-gray-100,
+html[data-theme="dark"] .bg-gray-200 {
+  background-color: var(--surface-secondary);
+}
+
+html[data-theme="dark"] .bg-orange-50,
+html[data-theme="dark"] .bg-orange-100,
+html[data-theme="dark"] [class~="bg-orange-50/50"],
+html[data-theme="dark"] [class~="bg-orange-50/60"],
+html[data-theme="dark"] [class~="bg-orange-50/80"],
+html[data-theme="dark"] [class~="bg-orange-100/50"] {
+  background-color: rgba(255, 107, 0, 0.12);
+}
+
+html[data-theme="dark"] .bg-red-50,
+html[data-theme="dark"] .bg-red-100,
+html[data-theme="dark"] .bg-rose-50 {
+  background-color: rgba(230, 57, 70, 0.16);
+}
+
+html[data-theme="dark"] .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+html[data-theme="dark"] .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+html[data-theme="dark"] .bg-amber-50,
+html[data-theme="dark"] .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.16);
+}
+
+html[data-theme="dark"] .bg-orange-200 {
+  background-color: rgba(255, 107, 0, 0.2);
+}
+
+html[data-theme="dark"] .bg-gray-900 {
+  background-color: var(--page-bg);
+}
+
+html[data-theme="dark"] .text-gray-900,
+html[data-theme="dark"] .text-gray-800 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .text-gray-700,
+html[data-theme="dark"] .text-gray-600 {
+  color: #d1d5db;
+}
+
+html[data-theme="dark"] .text-gray-500,
+html[data-theme="dark"] .text-gray-400 {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .text-orange-600,
+html[data-theme="dark"] .text-orange-700,
+html[data-theme="dark"] .text-orange-800 {
+  color: #ff9a52;
+}
+
+html[data-theme="dark"] .text-red-700,
+html[data-theme="dark"] .text-red-800 {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .text-red-600 {
+  color: #f87171;
+}
+
+html[data-theme="dark"] .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+html[data-theme="dark"] .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+html[data-theme="dark"] .text-amber-800 {
+  color: #fcd34d;
+}
+
+html[data-theme="dark"] .border-orange-100,
+html[data-theme="dark"] .border-orange-200,
+html[data-theme="dark"] .border-gray-100,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-amber-200,
+html[data-theme="dark"] .border-red-200,
+html[data-theme="dark"] .border-emerald-200,
+html[data-theme="dark"] [class~="border-b"],
+html[data-theme="dark"] [class~="border-t"] {
+  border-color: var(--surface-border);
+}
+
+html[data-theme="dark"] [class~="hover:bg-orange-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-orange-100"]:hover,
+html[data-theme="dark"] [class~="hover:bg-orange-200"]:hover {
+  background-color: rgba(255, 107, 0, 0.2);
+}
+
+html[data-theme="dark"] [class~="hover:bg-gray-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-gray-100"]:hover,
+html[data-theme="dark"] [class~="hover:bg-gray-200"]:hover {
+  background-color: #252e40;
+}
+
+html[data-theme="dark"] [class~="hover:bg-red-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-red-100"]:hover {
+  background-color: rgba(230, 57, 70, 0.24);
+}
+
+html[data-theme="dark"] [class~="hover:bg-white/80"]:hover,
+html[data-theme="dark"] [class~="hover:bg-white/90"]:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: var(--surface-secondary);
+  border-color: var(--surface-border);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #9ca3af;
+}
+
+html[data-theme="cream"] .min-h-screen.bg-gray-50,
+html[data-theme="cream"] .bg-gray-50 {
+  background-color: var(--page-bg);
+}
+
+html[data-theme="cream"] .border-orange-100,
+html[data-theme="cream"] .border-orange-200 {
+  border-color: var(--surface-border);
+}
+
+.cart-drawer-scroll {
+  scroll-behavior: smooth;
+  scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+  scrollbar-width: thin;
+}
+
+.cart-drawer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cart-drawer-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.55);
+}
+
+html[data-theme="cream"] .cart-drawer-scroll {
+  scrollbar-color: rgba(194, 120, 55, 0.45) transparent;
+}
+
+html[data-theme="cream"] .cart-drawer-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(194, 120, 55, 0.45);
+}
+
+.kitchen-reel {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.kitchen-reel.is-visible {
+  opacity: 1;
+}
+
+.kitchen-reel.is-hidden {
+  pointer-events: none;
+}
+
+.kitchen-reel-scene {
+  opacity: 0;
+  transition: opacity 900ms ease-in-out;
+}
+
+.kitchen-reel-scene.is-active {
+  opacity: 1;
+}
+
+.kitchen-reel-scene img {
+  transform-origin: center;
+}
+
+.kitchen-reel-scene.is-active img {
+  animation: kenburns 3.5s ease-in-out forwards;
+}
+
+.kitchen-reel-vignette {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.68), transparent 55%),
+    radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.35));
+}
+
+.kitchen-steam {
+  position: absolute;
+  bottom: -30%;
+  width: 35%;
+  height: 75%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 222, 173, 0.23), transparent 68%);
+  filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  animation: kitchen-steam-rise 4s ease-out infinite;
+}
+
+.kitchen-steam-one {
+  left: 18%;
+}
+
+.kitchen-steam-two {
+  left: 58%;
+  animation-delay: 1.8s;
+}
+
+.kitchen-embers {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 78%, rgba(255, 132, 43, 0.45), transparent 3%),
+    radial-gradient(circle at 70% 66%, rgba(255, 194, 93, 0.38), transparent 2%),
+    radial-gradient(circle at 84% 38%, rgba(255, 132, 43, 0.3), transparent 2%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: kitchen-ember-glow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1) translateX(-1%);
+  }
+  to {
+    transform: scale(1.12) translateX(1%);
+  }
+}
+
+@keyframes kitchen-steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 15%, 0) scale(0.75);
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(5%, -35%, 0) scale(1.25);
+  }
+}
+
+@keyframes kitchen-ember-glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+.dish-card-warmth {
+  opacity: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 190, 110, 0.32) 48%,
+    transparent 76%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  transition: opacity 500ms ease;
+}
+
+.group:hover .dish-card-warmth {
+  opacity: 1;
+  animation: dish-card-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes dish-card-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
 }

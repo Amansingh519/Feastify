@@ -1,1 +1,8 @@
 .next/
+node_modules
+/nul
+
+# Local environment files may contain API keys and credentials.
+.env
+.env.*
+!.env.example

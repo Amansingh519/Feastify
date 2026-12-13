@@ -1,29 +1,84 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
+import { LogIn, ArrowRight } from "lucide-react";
 
 export default function CheckoutPage() {
+  const router = useRouter();
   const { cart, placeOrder, toast } = useCart();
+  const { user, loading: authLoading } = useAuth();
+
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("Cash on Delivery");
   const [placedOrderId, setPlacedOrderId] = useState(null);
+  const [orderError, setOrderError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (user && user.name && user.name !== "Guest") {
+      setCustomerName(user.name);
+    }
+  }, [user]);
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const gst = Math.round(subtotal * 0.05);
   const deliveryFee = subtotal > 499 || subtotal === 0 ? 0 : 40;
 
-  const submitOrder = (event) => {
+  const submitOrder = async (event) => {
     event.preventDefault();
     if (!cart.length) return;
-    const order = placeOrder({ customerName, phone, address, paymentMethod });
-    setPlacedOrderId(order.id);
+    setSubmitting(true);
+    setOrderError("");
+    try {
+      const order = await placeOrder({
+        customerName: customerName || user?.name || "Customer",
+        phone,
+        address,
+        paymentMethod,
+      });
+      setPlacedOrderId(order.id);
+    } catch (error) {
+      console.error("Unable to place order:", error);
+      setOrderError("We couldn't place your order. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  if (!authLoading && !user) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
+        <Navbar />
+        <main className="max-w-md mx-auto px-4 py-20 flex-1 w-full text-center flex items-center justify-center">
+          <div className="bg-white rounded-3xl p-10 shadow-sm border border-orange-100 w-full space-y-6">
+            <div className="w-16 h-16 bg-orange-50 text-orange-600 rounded-full flex items-center justify-center mx-auto text-2xl font-black">
+              🔒
+            </div>
+            <div>
+              <h1 className="text-2xl font-black text-gray-900">Sign In Required</h1>
+              <p className="text-gray-500 text-sm mt-2">Please sign in to your Feastify account before placing your order.</p>
+            </div>
+            <Link
+              href="/login"
+              className="w-full py-4 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-black rounded-2xl shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2 transition-all"
+            >
+              <LogIn className="w-5 h-5" />
+              <span>Sign In to Checkout</span>
+            </Link>
+          </div>
+        </main>
+        <CartDrawer />
+      </div>
+    );
+  }
 
   if (placedOrderId) {
     return (
@@ -49,6 +104,7 @@ export default function CheckoutPage() {
       <main className="max-w-5xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-8">
         <form onSubmit={submitOrder} className="bg-white p-6 rounded-3xl border border-orange-100 space-y-4">
           <h1 className="text-2xl font-black">Checkout</h1>
+          {orderError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">{orderError}</p>}
           <input required placeholder="Full name" value={customerName} onChange={(e) => setCustomerName(e.target.value)} className="w-full px-4 py-3 rounded-xl border" />
           <input required placeholder="Phone number" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full px-4 py-3 rounded-xl border" />
           <textarea required placeholder="Delivery address" value={address} onChange={(e) => setAddress(e.target.value)} className="w-full px-4 py-3 rounded-xl border min-h-28" />
@@ -57,8 +113,8 @@ export default function CheckoutPage() {
             <option>UPI</option>
             <option>Card</option>
           </select>
-          <button disabled={!cart.length} className="w-full py-4 bg-orange-500 disabled:bg-gray-300 text-white font-black rounded-xl">
-            {cart.length ? "Place Order" : "Cart is Empty"}
+          <button disabled={!cart.length || submitting} className="w-full py-4 bg-orange-500 disabled:bg-gray-300 text-white font-black rounded-xl">
+            {submitting ? "Placing Order..." : cart.length ? "Place Order" : "Cart is Empty"}
           </button>
         </form>
         <aside className="bg-white p-6 rounded-3xl border border-orange-100 h-fit">
